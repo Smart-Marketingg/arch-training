@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /assets/admin/
+Disallow: /crm-setup/
+Disallow: /_src/
+
+Sitemap: https://www.arch-training.com/sitemap.xml
