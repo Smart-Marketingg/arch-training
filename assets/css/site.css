@@ -871,3 +871,16 @@ html:has(.gift[open]) { overflow: hidden; }
   .gift__list li::before { top: 8px; }
   .gift__no { min-height: 36px; }
 }
+
+/* ---- Dec 2026 client revisions ---- */
+[hidden] { display: none !important; }
+.hero__eyebrow { font-size: clamp(.95rem, 1.3vw, 1.2rem); letter-spacing: .14em; }
+.hero__sub { font-weight: 600; }
+.hero__vet { margin: clamp(28px, 4vw, 44px) 0 0; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border: 1px solid rgba(255,255,255,.28); background: rgba(10,10,10,.45); font-family: var(--f-display); font-weight: 700; font-size: .9rem; letter-spacing: .14em; text-transform: uppercase; color: var(--bone); }
+.hero__vet-star { color: var(--red-display); font-size: 1.05rem; line-height: 1; }
+.story-teaser__in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 64px); align-items: end; }
+.story-teaser h2 { margin: 0; }
+@media (max-width: 900px) { .story-teaser__in { grid-template-columns: 1fr; } }
+/* parallax on full-bleed background photos (assets/js/parallax.js) */
+.is-parallax > img, .is-parallax > video { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .is-parallax > img, .is-parallax > video { transform: none; will-change: auto; } }
