@@ -1,0 +1,4 @@
+# Preview copy only: keeps this site out of search results.
+# Remove this file (or this rule) before these pages go to the live domain.
+/*
+  X-Robots-Tag: noindex, nofollow
