@@ -259,6 +259,9 @@
         if (/\S/.test(node.nodeValue)) last = node;
       }
       if (!last) return;
+      // Text that sits inside a flex or grid child (footer links, for one): a no-wrap span there becomes
+      // its own flex item and the space before it disappears ("Train withJunior Younan").
+      if (last.parentNode !== el && /flex|grid/.test(getComputedStyle(last.parentNode).display)) return;
       // A hyphenated last word (e.g. "month-to-month") only needs keeping in one piece;
       // otherwise keep the last two words together.
       var m = last.nodeValue.match(/^([\s\S]*?)(\S+[ \u00a0]+\S+)(\s*)$/);

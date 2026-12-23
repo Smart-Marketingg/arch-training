@@ -413,3 +413,55 @@ html:has(dialog[open]) { overflow: hidden; }
 .ftr__bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .arrow-link { min-height: 44px; }
+
+/* =========================================================================
+ * 13. Premium finish on phones and tablets (Dec 22, 2026)
+ * ========================================================================= */
+/* Header: frosted glass once solid (mobile.js has already swapped in its own menu) */
+html.has-mnav .hdr.is-solid, html.has-mnav body:not(.has-hero) .hdr { background: rgba(10, 10, 10, .74); -webkit-backdrop-filter: saturate(150%) blur(18px); backdrop-filter: saturate(150%) blur(18px); border-bottom-color: rgba(255, 255, 255, .08); }
+/* Header call button: the small-button padding was squeezing the phone icon to 8px wide */
+.hdr__call { padding: 0 !important; gap: 0; }
+.hdr__call svg { flex: none; max-width: none; }
+
+/* Chat launcher (Elfsight): sit above the sticky "Claim" bar instead of on it, and stay out of the open menu */
+.es-floating-button-container, .es-floating-panel-container[class*="welcome-window"] { transition: transform .35s var(--mnav-ease), opacity .2s; }
+@media (max-width: 760px) {
+  body:has(.sticky-cta.is-on) .es-floating-button-container,
+  body:has(.sticky-cta.is-on) .es-floating-panel-container[class*="welcome-window"] { transform: translateY(calc(-66px - var(--safe-b))); }
+}
+html.mnav-open .es-floating-button-container, html.mnav-open .es-floating-panel-container[class*="welcome-window"] { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+@media (max-width: 620px) {
+  /* "Everything you need": compact rows with a photo thumbnail instead of seven full-width photos */
+  .xp__row { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 16px 0; align-items: center; }
+  .xp__row .media { grid-column: 1; grid-row: 1; order: 0; aspect-ratio: 4 / 5; }
+  .xp__row > div { grid-column: 2; grid-row: 1; }
+  .xp__row .num { position: absolute; z-index: 1; left: 6px; top: 22px; padding: 3px 6px; background: rgba(10, 10, 10, .82); font-size: .68rem; line-height: 1.2; }
+  .xp__row h3 { font-size: 1.5rem; }
+  .xp__row p { margin-top: 5px; font-size: .9rem; line-height: 1.45; }
+  .xp__sticky .btns, .xp__sticky .btn { width: 100%; }
+}
+
+@media (max-width: 560px) {
+  /* Free pass band: the three numbers side by side; the poster repeats the heading, so it waits for larger screens */
+  .pass__img { display: none; }
+  .pass__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pass__list li { padding: 14px 10px 0 0; font-size: .84rem; line-height: 1.35; }
+  .pass__list li + li { padding-left: 10px; padding-top: 14px; margin-top: 0; border-top: 0; border-left: 1px solid rgba(255, 255, 255, .35); }
+  .pass__list b { font-size: 2rem; }
+
+  /* Homepage story facts: a 2 x 2 grid instead of four stacked cards */
+  .intro__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .intro__facts li { padding: 14px 12px; gap: 4px; }
+  .intro__facts b { font-size: 1.02rem; }
+  .intro__facts span:not(.num) { font-size: .8rem; line-height: 1.4; }
+}
+@media (max-width: 359px) {
+  .intro__facts { grid-template-columns: minmax(0, 1fr); }
+  .pass__list { grid-template-columns: minmax(0, 1fr); }
+  .pass__list li + li { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .35); }
+}
+@media (max-width: 700px) {
+  /* Home hero: darker behind the text block, so the red eyebrow and the subline read over any frame of the video */
+  .hero::after { background: linear-gradient(180deg, rgba(11,11,11,.5) 0%, rgba(11,11,11,.42) 24%, rgba(11,11,11,.7) 48%, rgba(11,11,11,.86) 76%, var(--ink) 100%); }
+}

@@ -279,6 +279,10 @@
         '<div class="gift__foot"><p class="gift__fine">December exclusive. Available to new members only.</p>' +
         '<button class="gift__no" type="button">No thanks</button></div></div></div>';
       d.body.appendChild(dlg);
+      // If the photo can't load, drop its column rather than show a broken image.
+      var gimg = $(".gift__media img", dlg);
+      var noImg = function () { var m = $(".gift__media", dlg); if (m) m.parentNode.removeChild(m); dlg.classList.add("gift--noimg"); };
+      if (gimg.complete && !gimg.naturalWidth) noImg(); else gimg.addEventListener("error", noImg);
       var prev = d.activeElement;
       var close = function () { dlg.close(); };
       $(".gift__x", dlg).addEventListener("click", close);
