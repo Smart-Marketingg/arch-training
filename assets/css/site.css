@@ -995,3 +995,8 @@ p, li, dd, .lede { text-wrap: pretty; }
   .btn:hover, .xp__row:hover > div { transform: none; }
   .locp:hover .media > img, .xp__row:hover .media > img, .klass:hover .media > img, .trainer:hover .media > img, .fpl:hover .media > img, .gallery .media:hover > img { transform: none; }
 }
+
+/* 2026-12-26 homepage copy round: text-only brand tile, plan card without a label */
+.logowall span { font-family: var(--f-display); font-weight: 700; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .08em; color: var(--bone); opacity: .85; }
+@media (min-width: 761px) { .plan--nolabel::before { content: ""; display: block; height: 29.9px; } }
+.nobr { white-space: nowrap; }
